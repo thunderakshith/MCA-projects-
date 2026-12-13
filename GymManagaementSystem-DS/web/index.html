@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gym Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <div class="header-row">
+      <div>
+        <h1>🏋️ Gym Management System</h1>
+      </div>
+      <div class="user-bar">
+        <span id="userName" class="user-name"></span>
+        <button id="logoutBtn" class="logout-btn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button class="tab-btn active" data-tab="members">Members</button>
+    <button class="tab-btn" data-tab="trainers">Trainers</button>
+    <button class="tab-btn" data-tab="classes">Classes</button>
+    <button class="tab-btn" data-tab="equipment">Equipment</button>
+    <button class="tab-btn" data-tab="billing">Billing</button>
+    <button class="tab-btn" data-tab="trees">Trees & Graph</button>
+    <button class="tab-btn" data-tab="sorting">Sorting & Search</button>
+    <button class="tab-btn" data-tab="routes">Routes & Planning</button>
+    <button class="tab-btn" data-tab="optimization">Optimization</button>
+  </nav>
+
+  <main>
+    <!-- MEMBERS -->
+    <section id="members" class="tab-panel active">
+      <h2>Members</h2>
+      <form id="memberForm" class="inline-form">
+        <input name="id" placeholder="ID (e.g. M3)" required>
+        <input name="name" placeholder="Name" required>
+        <input name="contact" placeholder="Contact" required>
+        <select name="membershipType">
+          <option>Basic</option><option>Premium</option><option>VIP</option>
+        </select>
+        <button type="submit">Register</button>
+      </form>
+      <div class="inline-form">
+        <input id="memberSearchInput" placeholder="Search by name...">
+        <button id="memberSearchBtn">Search</button>
+        <button id="memberListAllBtn">List All</button>
+      </div>
+      <table id="membersTable">
+        <thead><tr><th>ID</th><th>Name</th><th>Contact</th><th>Plan</th><th>Trainer</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- TRAINERS -->
+    <section id="trainers" class="tab-panel">
+      <h2>Trainers</h2>
+      <form id="trainerForm" class="inline-form">
+        <input name="id" placeholder="ID (e.g. T3)" required>
+        <input name="name" placeholder="Name" required>
+        <input name="specialization" placeholder="Specialization" required>
+        <button type="submit">Add Trainer</button>
+      </form>
+      <div class="inline-form">
+        <input id="assignMemberId" placeholder="Member ID to assign a trainer to">
+        <button id="assignBtn">Auto-Assign (Round Robin)</button>
+      </div>
+      <p id="assignResult" class="result-msg"></p>
+      <table id="trainersTable">
+        <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Members Assigned</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- CLASSES -->
+    <section id="classes" class="tab-panel">
+      <h2>Class Scheduling & Attendance</h2>
+      <form id="classForm" class="inline-form">
+        <input name="id" placeholder="Class ID" required>
+        <input name="name" placeholder="Class name" required>
+        <input name="trainerId" placeholder="Trainer ID" required>
+        <input name="startHour" type="number" min="0" max="23" placeholder="Start hr" required>
+        <input name="endHour" type="number" min="0" max="23" placeholder="End hr" required>
+        <input name="capacity" type="number" min="1" placeholder="Capacity" required>
+        <button type="submit">Schedule</button>
+      </form>
+      <p id="classResult" class="result-msg"></p>
+
+      <div class="inline-form">
+        <input id="enrollClassId" placeholder="Class ID">
+        <input id="enrollMemberId" placeholder="Member ID">
+        <button id="enrollBtn">Enroll</button>
+      </div>
+      <p id="enrollResult" class="result-msg"></p>
+
+      <div class="inline-form">
+        <input id="checkinMemberId" placeholder="Member ID">
+        <input id="checkinClassId" placeholder="Class ID">
+        <button id="checkinBtn">Check In</button>
+      </div>
+
+      <div class="inline-form">
+        <input id="conflictClassId" placeholder="Class ID">
+        <button id="conflictBtn">Show Conflict Cluster</button>
+      </div>
+      <p id="conflictResult" class="result-msg"></p>
+
+      <table id="classesTable">
+        <thead><tr><th>ID</th><th>Name</th><th>Trainer</th><th>Time</th><th>Enrolled</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- EQUIPMENT -->
+    <section id="equipment" class="tab-panel">
+      <h2>Equipment Inventory</h2>
+      <form id="equipmentForm" class="inline-form">
+        <input name="id" placeholder="ID" required>
+        <input name="name" placeholder="Name" required>
+        <input name="quantity" type="number" min="0" placeholder="Quantity" required>
+        <input name="status" placeholder="Status" value="Available" required>
+        <button type="submit">Add</button>
+      </form>
+      <table id="equipmentTable">
+        <thead><tr><th>ID</th><th>Name</th><th>Qty</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- BILLING -->
+    <section id="billing" class="tab-panel">
+      <h2>Billing & Payments</h2>
+      <form id="payForm" class="inline-form">
+        <input name="memberId" placeholder="Member ID" required>
+        <input name="amount" type="number" step="0.01" placeholder="Amount" required>
+        <input name="description" placeholder="Description" required>
+        <button type="submit">Record Payment</button>
+      </form>
+      <div class="inline-form">
+        <input id="historyMemberId" placeholder="Member ID">
+        <button id="historyBtn">View History</button>
+        <button id="undoBtn">Undo Last Payment</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+</section>
+
+    <!-- TREES & GRAPH (Phase 2) -->
+<section id="trees" class="tab-panel">
+  <h2>Trees & Graph Traversals</h2>
+
+  <h3>Member search &mdash; Binary Search Tree</h3>
+  <div class="inline-form">
+    <input id="bstSearchId" placeholder="Member ID">
+    <button id="bstSearchBtn">Search (BST)</button>
+    <button id="bstSortedBtn">List Sorted by ID</button>
+    <button id="bstHeightBtn">Show BST Height</button>
+  </div>
+  <pre id="bstResult" class="result-box"></pre>
+
+  <h3>Equipment search &mdash; AVL Tree (self-balancing)</h3>
+  <div class="inline-form">
+    <input id="avlSearchId" placeholder="Equipment ID">
+    <button id="avlSearchBtn">Search (AVL)</button>
+    <button id="avlSortedBtn">List Sorted by ID</button>
+    <button id="avlHeightBtn">Show AVL Height</button>
+  </div>
+  <pre id="avlResult" class="result-box"></pre>
+
+  <h3>Class conflict cluster &mdash; BFS</h3>
+    <div class="inline-form">
+    <input id="dfsClassId" placeholder="Class ID">
+    <button id="dfsBtn">Show BFS Order</button>
+  </div>
+  <pre id="dfsResult" class="result-box"></pre>
+</section>
+
+    <!-- SORTING & SEARCH (Phase 3) -->
+    <section id="sorting" class="tab-panel">
+      <h2>Sorting & Searching</h2>
+
+      <h3>Sort members by name &mdash; Merge Sort</h3>
+      <div class="inline-form">
+        <button id="mergeSortBtn">Sort Members A-Z</button>
+      </div>
+      <pre id="mergeResult" class="result-box"></pre>
+
+      <h3>Find member by phone &mdash; Linear Search</h3>
+      <div class="inline-form">
+        <input id="linearContact" placeholder="Phone number">
+        <button id="linearSearchBtn">Linear Search</button>
+      </div>
+      <pre id="linearResult" class="result-box"></pre>
+
+      <h3>Find member by ID &mdash; Binary Search</h3>
+      <div class="inline-form">
+        <input id="binaryId" placeholder="Member ID">
+        <button id="binarySearchBtn">Binary Search</button>
+      </div>
+      <pre id="binaryResult" class="result-box"></pre>
+    </section>
+
+    <!-- ROUTES & PLANNING (Unit 4) -->
+    <section id="routes" class="tab-panel">
+      <h2>Routes & Planning</h2>
+      <p class="hint">The gym floor is a graph: zones are nodes, corridors are weighted edges (length in metres).</p>
+
+      <h3>Gym floor map</h3>
+      <div id="corridorTable" class="matrix-wrap"></div>
+
+      <h3>Closed zones (maintenance)</h3>
+      <div id="closedZones" class="zone-checks"></div>
+      <p class="hint">Applies to Dijkstra below. Try closing the Locker Room, then find the route from Reception to Swimming Pool: it changes from 37 m to 87 m.</p>
+
+      <h3>Shortest route &mdash; Dijkstra</h3>
+      <div class="inline-form">
+        <select id="dijkstraFrom"></select>
+        <select id="dijkstraTo"></select>
+        <button id="dijkstraBtn">Find Shortest Route</button>
+      </div>
+      <pre id="dijkstraResult" class="result-box"></pre>
+
+      <h3>Equipment purchase &mdash; Knapsack (dynamic programming)</h3>
+      <div id="wishlistTable" class="matrix-wrap"></div>
+      <div class="inline-form">
+        <input id="knapsackBudget" type="number" min="0" value="100" placeholder="Budget (Rs. thousand)">
+        <button id="knapsackBtn">Best Purchase Within Budget</button>
+      </div>
+      <pre id="knapsackResult" class="result-box"></pre>
+    </section>
+
+    <!-- OPTIMIZATION (Unit 5) -->
+    <section id="optimization" class="tab-panel">
+      <h2>Backtracking</h2>
+
+      <h3>Supervisor stations &mdash; N-Queens</h3>
+      <p class="hint">Place N supervisors on an N&times;N floor grid so that none can see another along a row, column or diagonal.</p>
+      <div class="inline-form">
+        <input id="queensN" type="number" min="1" max="12" value="8" placeholder="N (1-12)">
+        <button id="queensBtn">Solve</button>
+      </div>
+      <pre id="queensResult" class="result-box"></pre>
+
+      <h3>Exact budget &mdash; Subset-Sum</h3>
+      <p class="hint">Which items on the equipment wishlist add up to exactly your budget (Rs. thousand)?</p>
+      <div class="inline-form">
+        <input id="subsetTarget" type="number" min="1" value="70" placeholder="Exact total">
+        <button id="subsetBtn">Find Combination</button>
+      </div>
+      <pre id="subsetResult" class="result-box"></pre>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

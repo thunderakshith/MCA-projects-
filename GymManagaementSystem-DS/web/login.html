@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Gym Management System</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(ellipse at top, #22262d 0%, var(--bg) 60%);
+  }
+  .login-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 34px 30px 28px;
+  }
+  .login-brand { text-align: center; margin-bottom: 26px; }
+  .login-brand .logo { font-size: 38px; line-height: 1; }
+  .login-brand h1 {
+    margin: 10px 0 4px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+  .login-brand p { margin: 0; color: var(--text-muted); font-size: 13px; }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .field input[type="text"],
+  .field input[type="password"] { width: 100%; padding: 11px 12px; font-size: 15px; }
+  .show-pw {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .login-error {
+    min-height: 20px;
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: #ff8f7a;
+  }
+  .login-btn { width: 100%; padding: 12px; font-size: 15px; }
+  .login-btn:disabled { opacity: 0.6; cursor: wait; }
+  .login-foot { margin: 22px 0 0; text-align: center; font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-brand">
+      <div class="logo" aria-hidden="true">🏋️</div>
+      <h1>Gym Management System</h1>
+      <p>Staff sign in</p>
+    </div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+
+      <label class="show-pw"><input type="checkbox" id="showPw"> Show password</label>
+
+      <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+      <button id="loginBtn" class="login-btn" type="submit">Sign in</button>
+    </form>
+
+    <p class="login-foot">Authorised staff only</p>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const errorBox = document.getElementById("loginError");
+    const button = document.getElementById("loginBtn");
+    const passwordInput = document.getElementById("password");
+
+    // Already signed in? Go straight to the app.
+    fetch("/api/auth/status")
+      .then(r => r.json())
+      .then(s => { if (s.loggedIn) window.location.replace("/"); })
+      .catch(() => { /* server not reachable: stay on this page */ });
+
+    document.getElementById("showPw").addEventListener("change", e => {
+      passwordInput.type = e.target.checked ? "text" : "password";
+    });
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      errorBox.textContent = "";
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      try {
+        const body = new URLSearchParams({
+          username: document.getElementById("username").value,
+          password: passwordInput.value
+        }).toString();
+
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          window.location.replace("/");
+          return;
+        }
+        errorBox.textContent = data.error || "Sign in failed. Please try again.";
+        passwordInput.value = "";
+        passwordInput.focus();
+      } catch (err) {
+        errorBox.textContent = "Cannot reach the server. Is it running?";
+      }
+
+      button.disabled = false;
+      button.textContent = "Sign in";
+    });
+  </script>
+</body>
+</html>

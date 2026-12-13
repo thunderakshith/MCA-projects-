@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Parking - Login</title>
+  <style>
+    body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+           background-color: #eef2f7; font-family: Arial, sans-serif; }
+    .login-box { background: #fff; padding: 40px 35px; border-radius: 8px;
+                 box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+    h1 { font-size: 20px; color: #2c3e50; margin-bottom: 5px; }
+    h2 { font-size: 16px; color: #34495e; margin-top: 0; margin-bottom: 25px; font-weight: normal; }
+    label { display: block; text-align: left; font-size: 13px; color: #34495e; margin-bottom: 5px; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 10px; margin-bottom: 18px; border: 1px solid #ccd6e0;
+      border-radius: 5px; font-size: 14px; box-sizing: border-box; }
+    input[type="submit"] { width: 100%; padding: 10px; background: #2e86de; color: #fff;
+      border: none; border-radius: 5px; font-size: 15px; cursor: pointer; }
+    input[type="submit"]:hover { background: #1b6fc9; }
+    .notice { padding: 10px; border-radius: 5px; font-size: 13px; margin-bottom: 18px; display: none; }
+    .notice.error { background: #f8d7da; color: #721c24; }
+    .notice.success { background: #d4edda; color: #155724; }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>Smart Parking Management System</h1>
+    <h2>Login</h2>
+
+    <div id="notice" class="notice"></div>
+
+    <form action="LoginServlet" method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password">
+
+      <input type="submit" value="Login">
+    </form>
+
+    <p style="text-align:center; font-size:13px; margin-top:15px;">
+      New user? <a href="register.html">Register here</a>
+    </p>
+  </div>
+
+  <script>
+    // Show messages sent back by the servlets through the URL
+    const params = new URLSearchParams(window.location.search);
+    const notice = document.getElementById("notice");
+
+    if (params.get("error") === "invalid") {
+      notice.textContent = "Invalid username or password.";
+      notice.className = "notice error";
+      notice.style.display = "block";
+    } else if (params.get("registered") === "true") {
+      notice.textContent = "Registration successful. Please log in.";
+      notice.className = "notice success";
+      notice.style.display = "block";
+    }
+
+    document.querySelector("form").addEventListener("submit", function (e) {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "" || password === "") {
+        e.preventDefault();
+        alert("Please fill in both username and password.");
+        return;
+      }
+
+      if (password.length < 6) {
+        e.preventDefault();
+        alert("Password must be at least 6 characters.");
+        return;
+      }
+    });
+  </script>
+
+</body>
+</html>

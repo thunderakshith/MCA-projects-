@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Parking - Register</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background-color: #eef2f7; font-family: Arial, sans-serif; }
+    .login-box { background: #fff; padding: 40px 35px; border-radius: 8px;
+                 box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+    h1 { font-size: 20px; color: #2c3e50; margin-bottom: 5px; }
+    h2 { font-size: 16px; color: #34495e; margin-top: 0; margin-bottom: 25px; font-weight: normal; }
+    label { display: block; text-align: left; font-size: 13px; color: #34495e; margin-bottom: 5px; }
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%; padding: 10px; margin-bottom: 18px; border: 1px solid #ccd6e0;
+      border-radius: 5px; font-size: 14px; box-sizing: border-box; }
+    input[type="submit"] { width: 100%; padding: 10px; background: #2e86de; color: #fff;
+      border: none; border-radius: 5px; font-size: 15px; cursor: pointer; }
+    input[type="submit"]:hover { background: #1b6fc9; }
+    .error { color: red; font-size: 12px; text-align: left; margin-top: -14px; margin-bottom: 10px; display: none; }
+    .notice { padding: 10px; border-radius: 5px; font-size: 13px; margin-bottom: 18px;
+              display: none; background: #f8d7da; color: #721c24; }
+    .json-label { font-size: 11px; color: #7f8c8d; text-align: left; margin-top: 18px; }
+    pre { background: #f5f7fa; border-radius: 5px; padding: 8px; font-size: 12px;
+          text-align: left; margin: 4px 0 0; overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>Smart Parking Management System</h1>
+    <h2>Register</h2>
+
+    <div id="notice" class="notice"></div>
+
+    <form id="registerForm" action="RegisterServlet" method="post">
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username">
+      <div class="error" id="usernameError">Username must be at least 4 characters.</div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+      <div class="error" id="emailError">Enter a valid email address.</div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password">
+      <div class="error" id="passwordError">Password must be at least 6 characters.</div>
+
+      <input type="hidden" id="userJson" name="userJson">
+
+      <input type="submit" value="Register">
+    </form>
+
+    <p style="text-align:center; font-size:13px; margin-top:15px;">
+      Already have an account? <a href="index.html">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    const usernameEl = document.getElementById("username");
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+
+    // Build the user data as a JSON object (password is left out on purpose)
+    function buildUserObject() {
+      return { username: usernameEl.value.trim(), email: emailEl.value.trim() };
+    }
+
+    // Show messages sent back by RegisterServlet through the URL
+    const params = new URLSearchParams(window.location.search);
+    const messages = {
+      invalid: "Username must be at least 4 characters and password at least 6.",
+      email: "Please enter a valid email address.",
+      exists: "That username is already taken. Try another."
+    };
+    const errorKey = params.get("error");
+    if (errorKey && messages[errorKey]) {
+      const notice = document.getElementById("notice");
+      notice.textContent = messages[errorKey];
+      notice.style.display = "block";
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      const username = usernameEl.value.trim();
+      const email = emailEl.value.trim();
+      const password = passwordEl.value.trim();
+
+      let valid = true;
+      const usernameError = document.getElementById("usernameError");
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+
+      usernameError.style.display = "none";
+      emailError.style.display = "none";
+      passwordError.style.display = "none";
+
+      if (username.length < 4) { usernameError.style.display = "block"; valid = false; }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) { emailError.style.display = "block"; valid = false; }
+
+      if (password.length < 6) { passwordError.style.display = "block"; valid = false; }
+
+      if (!valid) {
+        e.preventDefault();
+        return;
+      }
+
+      // Put the JSON into the hidden field so it is sent to the servlet
+      document.getElementById("userJson").value = JSON.stringify(buildUserObject());
+    });
+  </script>
+
+</body>
+</html>
